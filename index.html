@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f5ef" />
+  <title>Little Keepsake — Digital Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Little Keepsake home">
+        <span class="brand-mark">✳</span><span>little keepsake</span>
+      </a>
+      <div class="side-label">YOUR SCRAPBOOK</div>
+      <button class="book-card active" id="bookButton"><span class="book-icon">▤</span><span><b>My memories</b><small>Summer collection</small></span><span class="dots">•••</span></button>
+      <button class="new-book" id="newPageSide"><span>＋</span> New page</button>
+      <div class="side-bottom"><div class="avatar">K</div><span><b>My workspace</b><small>Saved on this device</small></span><span class="settings">⚙</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumb"><span>My memories</span><span class="slash">/</span><b id="crumbTitle">Weekend in the sun</b></div>
+        <div class="top-actions"><span class="saved-state" id="savedState"><i></i> All changes saved</span><button class="share-btn" id="shareBtn">↗ <span>Share</span></button><button class="export-btn" id="exportBtn">Export page <span>↓</span></button></div>
+      </header>
+
+      <section class="workspace">
+        <div class="page-heading">
+          <div><div class="eyebrow">A LITTLE TIME CAPSULE <span>✦</span></div><h1 id="pageTitle">Weekend in the sun</h1><div class="page-meta"><span>☼ &nbsp;July 12 – 14, 2025</span><span class="meta-dot">·</span><span>3 little moments</span></div></div>
+          <button class="more-btn" id="moreBtn" aria-label="More options">•••</button>
+        </div>
+
+        <div class="editor-layout">
+          <div class="canvas-wrap">
+            <div class="scrapbook-page" id="scrapbookPage" aria-label="Scrapbook page">
+              <div class="paper-grain"></div>
+              <div class="page-date">JULY ‘25 <span>✳</span></div>
+              <div class="page-note note-one" data-item="note-one" tabindex="0"><span class="tape tape-yellow"></span><span class="note-text" contenteditable="true" spellcheck="false">the kind of days<br>you wish you could<br>fold up & keep ☼</span><span class="item-delete" title="Remove">×</span></div>
+              <div class="photo-polaroid photo-one" data-item="photo-one" tabindex="0"><span class="tape tape-pink"></span><div class="photo-image photo-beach"><span class="sun">☼</span><span class="sea"></span></div><div class="photo-caption" contenteditable="true" spellcheck="false">salt in our hair</div><span class="item-delete" title="Remove">×</span></div>
+              <div class="photo-polaroid photo-two" data-item="photo-two" tabindex="0"><span class="tape tape-blue"></span><div class="photo-image photo-picnic"><span class="picnic-sun">☼</span><span class="hill hill-one"></span><span class="hill hill-two"></span><span class="basket">▱</span></div><div class="photo-caption" contenteditable="true" spellcheck="false">slow afternoons</div><span class="item-delete" title="Remove">×</span></div>
+              <div class="page-sticker sticker-heart">♥</div><div class="page-sticker sticker-flower">✿</div>
+              <div class="scribble">good<br>things<br>happen<br>slowly <span>↘</span></div>
+              <div class="page-footer">COLLECTED WITH LOVE &nbsp;♡</div>
+            </div>
+            <div class="canvas-foot"><span><span class="zoom-icon">⌕</span> 100%</span><span>Drag things around to make it yours</span><span>PAGE 01 <b>·</b> 01</span></div>
+          </div>
+
+          <aside class="tools-panel">
+            <div class="tools-head"><div><h2>Make it yours</h2><p>Add a little something to the page</p></div><span class="sparkle">✧</span></div>
+            <button class="tool-row" id="addPhoto"><span class="tool-icon photo-icon">▧</span><span><b>Add a photo</b><small>From your device</small></span><span class="tool-plus">＋</span></button>
+            <button class="tool-row" id="addNote"><span class="tool-icon note-icon">✎</span><span><b>Add a note</b><small>Write a little memory</small></span><span class="tool-plus">＋</span></button>
+            <div class="tool-divider"></div>
+            <div class="theme-heading"><b>Paper mood</b><span>Change the feeling</span></div>
+            <div class="theme-options">
+              <button class="swatch selected" data-theme="cream" aria-label="Cream paper"><span></span></button><button class="swatch" data-theme="rose" aria-label="Rose paper"><span></span></button><button class="swatch" data-theme="sage" aria-label="Sage paper"><span></span></button><button class="swatch" data-theme="sky" aria-label="Sky paper"><span></span></button><button class="swatch" data-theme="lavender" aria-label="Lavender paper"><span></span></button>
+            </div>
+            <div class="tip-card"><span>✦</span><p><b>A tiny tip</b><br>Click any words on the page to edit them. Drag the little pieces to find their happy place.</p></div>
+          </aside>
+        </div>
+        <div class="bottom-pages"><div><span class="page-thumb">✿</span><span><b>Weekend in the sun</b><small>July 12 – 14, 2025</small></span></div><button id="newPageBottom">＋ &nbsp;New page</button></div>
+      </section>
+    </main>
+  </div>
+  <input id="photoInput" type="file" accept="image/*" hidden />
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
